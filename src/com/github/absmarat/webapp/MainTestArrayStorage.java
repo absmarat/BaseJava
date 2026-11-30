@@ -2,6 +2,7 @@ package com.github.absmarat.webapp;
 
 import com.github.absmarat.webapp.model.Resume;
 import com.github.absmarat.webapp.storage.ArrayStorage;
+import com.github.absmarat.webapp.storage.ListStorage;
 import com.github.absmarat.webapp.storage.SortedArrayStorage;
 import com.github.absmarat.webapp.storage.Storage;
 
@@ -9,9 +10,9 @@ import com.github.absmarat.webapp.storage.Storage;
  * Test for your com.github.absmarat.webapp.storage.ArrayStorage implementation
  */
 public class MainTestArrayStorage {
-    //    static final Storage ARRAY_STORAGE = new ArrayStorage();
-    static final Storage ARRAY_STORAGE = new SortedArrayStorage();
-
+    //static final Storage ARRAY_STORAGE = new ArrayStorage();
+    //static final Storage ARRAY_STORAGE = new SortedArrayStorage();
+    static final Storage ARRAY_STORAGE = new ListStorage();
 
     public static void main(String[] args) {
         Resume resume1 = new Resume("uuid1");
