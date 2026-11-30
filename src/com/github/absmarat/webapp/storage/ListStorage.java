@@ -21,7 +21,7 @@ public class ListStorage extends AbstractStorage {
 
     @Override
     protected void saveResume(Resume resume, int index) {
-        list.add(index, resume);
+        list.add(resume);
     }
 
     @Override
