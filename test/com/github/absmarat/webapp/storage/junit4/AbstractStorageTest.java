@@ -3,7 +3,6 @@ package com.github.absmarat.webapp.storage.junit4;
 import com.github.absmarat.webapp.exception.ExistStorageException;
 import com.github.absmarat.webapp.exception.NotExistStorageException;
 import com.github.absmarat.webapp.exception.StorageException;
-import org.junit.Assert;
 import org.junit.Before;
 import com.github.absmarat.webapp.model.Resume;
 import com.github.absmarat.webapp.storage.Storage;
@@ -15,7 +14,7 @@ import static org.junit.Assert.*;
 
 import static com.github.absmarat.webapp.storage.AbstractArrayStorage.STORAGE_LIMIT;
 
-public abstract class AbstractArrayStorageTest {
+public abstract class AbstractStorageTest {
     private Storage storage;
 
     private static final String UUID_1 = "uuid1";
@@ -35,7 +34,7 @@ public abstract class AbstractArrayStorageTest {
         RESUME_4 = new Resume(UUID_4);
     }
 
-    public AbstractArrayStorageTest(Storage storage) {
+    public AbstractStorageTest(Storage storage) {
         this.storage = storage;
     }
 
