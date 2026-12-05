@@ -37,15 +37,15 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
         return storage[index];
     }
 
-    /**
-     * @return array, contains only Resumes in storage (without null)
-     */
     @Override
     public void clear() {
         Arrays.fill(storage, 0, size, null);
         size = 0;
     }
 
+    /**
+     * @return array, contains only Resumes in storage (without null)
+     */
     @Override
     public Resume[] getAll() {
         return Arrays.copyOf(storage, size);
