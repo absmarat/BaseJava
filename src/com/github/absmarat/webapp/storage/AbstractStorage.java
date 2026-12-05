@@ -8,44 +8,36 @@ public abstract class AbstractStorage implements Storage {
 
     @Override
     public final void update(Resume resume) {
-        String uuid = resume.getUuid();
-        int index = findIndex(uuid);
-
-        if (index < 0) {
-            throw new NotExistStorageException(uuid);
-        }
-        updateResume(resume, index);
+        updateResume(resume, receiveExistIndex(resume.getUuid()));
     }
 
     @Override
     public final void save(Resume resume) {
-        String uuid = resume.getUuid();
-        int index = findIndex(uuid);
-
-        if (index >= 0) {
-            throw new ExistStorageException(uuid);
-        }
-        saveResume(resume, index);
+        saveResume(resume, receiveNotExistIndex(resume.getUuid()));
     }
 
     @Override
     public final Resume get(String uuid) {
-        int index = findIndex(uuid);
-
-        if (index < 0) {
-            throw new NotExistStorageException(uuid);
-        }
-        return getResume(index);
+        return getResume(receiveExistIndex(uuid));
     }
 
     @Override
     public final void delete(String uuid) {
+        deleteResume(receiveExistIndex(uuid));
+    }
+
+    private int receiveNotExistIndex(String uuid) {
         int index = findIndex(uuid);
 
-        if (index < 0) {
-            throw new NotExistStorageException(uuid);
-        }
-        deleteResume(index);
+        if (index >= 0) throw new ExistStorageException(uuid);
+        return index;
+    }
+
+    private int receiveExistIndex(String uuid) {
+        int index = findIndex(uuid);
+
+        if (index < 0) throw new NotExistStorageException(uuid);
+        return index;
     }
 
     protected abstract int findIndex(String uuid);
