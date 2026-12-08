@@ -8,45 +8,51 @@ public abstract class AbstractStorage implements Storage {
 
     @Override
     public final void update(Resume resume) {
-        updateResume(resume, receiveExistIndex(resume.getUuid()));
+        updateResume(resume, receiveExistedSearchKey(resume.getUuid()));
     }
 
     @Override
     public final void save(Resume resume) {
-        saveResume(resume, receiveNotExistIndex(resume.getUuid()));
+        saveResume(resume, receiveNotExistedSearchKey(resume.getUuid()));
     }
 
     @Override
     public final Resume get(String uuid) {
-        return getResume(receiveExistIndex(uuid));
+        return getResume(receiveExistedSearchKey(uuid));
     }
 
     @Override
     public final void delete(String uuid) {
-        deleteResume(receiveExistIndex(uuid));
+        deleteResume(receiveExistedSearchKey(uuid));
     }
 
-    private int receiveNotExistIndex(String uuid) {
-        int index = findIndex(uuid);
+    private Object receiveNotExistedSearchKey(String uuid) {
+        Object searchKey = receiveSearchKey(uuid);
 
-        if (index >= 0) throw new ExistStorageException(uuid);
-        return index;
+        if (isExist(searchKey)) {
+            throw new ExistStorageException(uuid);
+        }
+        return searchKey;
     }
 
-    private int receiveExistIndex(String uuid) {
-        int index = findIndex(uuid);
+    private Object receiveExistedSearchKey(String uuid) {
+        Object searchKey = receiveSearchKey(uuid);
 
-        if (index < 0) throw new NotExistStorageException(uuid);
-        return index;
+        if (!isExist(searchKey)) {
+            throw new NotExistStorageException(uuid);
+        }
+        return searchKey;
     }
 
-    protected abstract int findIndex(String uuid);
+    protected abstract Object receiveSearchKey(String uuid);
 
-    protected abstract void saveResume(Resume resume, int index);
+    protected abstract void saveResume(Resume resume, Object searchKey);
 
-    protected abstract void updateResume(Resume resume, int index);
+    protected abstract void updateResume(Resume resume, Object searchKey);
 
-    protected abstract void deleteResume(int index);
+    protected abstract void deleteResume(Object searchKey);
 
-    protected abstract Resume getResume(int index);
+    protected abstract Resume getResume(Object searchKey);
+
+    protected abstract boolean isExist(Object searchKey);
 }

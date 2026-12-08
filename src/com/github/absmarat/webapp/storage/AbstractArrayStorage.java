@@ -12,29 +12,34 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     protected int size = 0;
 
     @Override
-    protected void updateResume(Resume resume, int index) {
-        storage[index] = resume;
+    protected void updateResume(Resume resume, Object searchKey) {
+        storage[(Integer)searchKey] = resume;
     }
 
     @Override
-    protected void saveResume(Resume resume, int index) {
+    protected void saveResume(Resume resume, Object searchKey) {
         if (size >= STORAGE_LIMIT) {
             throw new StorageException("Storage overflow", resume.getUuid());
         }
-        saveElement(resume, index);
+        saveElement(resume, (Integer)searchKey);
         size++;
     }
 
     @Override
-    protected void deleteResume(int index) {
-        deleteElement(index);
+    protected void deleteResume(Object searchKey) {
+        deleteElement((Integer)searchKey);
         storage[size - 1] = null;
         size--;
     }
 
     @Override
-    protected Resume getResume(int index) {
-        return storage[index];
+    protected boolean isExist(Object searchKey) {
+        return (Integer)searchKey >= 0;
+    }
+
+    @Override
+    protected Resume getResume(Object searchKey) {
+        return storage[(Integer)searchKey];
     }
 
     @Override
