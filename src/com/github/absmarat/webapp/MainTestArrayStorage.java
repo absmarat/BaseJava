@@ -14,7 +14,6 @@ public class MainTestArrayStorage {
     //static final Storage ARRAY_STORAGE = new ListStorage();
     static final Storage MAP_STORAGE = new MapStorage();
 
-
     public static void main(String[] args) {
         Resume resume1 = new Resume("uuid1");
         Resume resume2 = new Resume("uuid2");
